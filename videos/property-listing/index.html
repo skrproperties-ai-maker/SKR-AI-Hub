@@ -1,0 +1,447 @@
+<!doctype html>
+<!--
+  SKR Properties: listing video template (15 s, 1080x1920, for Reels, TikTok and WhatsApp Status).
+
+  Change these for a real listing (each one appears once below):
+    - Property type ........ "Corner" / "Semi-D"        (#title)
+    - Location ............. "Taman Contoh, Selangor"   (#location)
+    - Price ................ data-value="850000"        (#price)
+    - Bedrooms / bathrooms / built-up / tenure          (#stat-*)
+    - Highlights ........... four lines                 (#hl-*)
+    - WhatsApp number ...... "+60 1X-XXX XXXX"          (#phone)
+  All details below are placeholders.
+-->
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0d1621;
+        --ground-2: #1a2a3b;
+        --ink: #f6f1e7;
+        --muted: #b9c0c9;
+        --gold: #d2ac63;
+        --card: rgba(255, 255, 255, 0.05);
+        --line: rgba(210, 172, 99, 0.35);
+        --font-display: "Playfair Display", serif;
+        --font-body: "Inter", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: radial-gradient(ellipse 90% 60% at 25% 35%, var(--ground-2) 0%, var(--ground) 70%);
+        font-family: var(--font-body);
+        color: var(--ink);
+      }
+
+      /* Background decoration (outside the text safe zone on purpose) */
+      #bg {
+        position: absolute;
+        inset: 0;
+      }
+      #ring {
+        position: absolute;
+        width: 1400px;
+        height: 1400px;
+        left: 380px;
+        top: -560px;
+      }
+      #ring-2 {
+        position: absolute;
+        width: 900px;
+        height: 900px;
+        left: -520px;
+        top: 1300px;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+      }
+      .inner {
+        position: absolute;
+        inset: 0;
+      }
+      .abs {
+        position: absolute;
+        left: 120px;
+        width: 660px;
+      }
+      .eyebrow {
+        color: var(--gold);
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+      }
+      .display {
+        font-family: var(--font-display);
+        font-weight: 400;
+        line-height: 1.02;
+        letter-spacing: -0.01em;
+      }
+      .word {
+        display: inline-block;
+      }
+
+      /* Scene 1: hook */
+      #house {
+        top: 360px;
+        height: 358px;
+      }
+      #house .draw {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+      }
+      #house .static {
+        stroke-dasharray: none;
+      }
+      #pill {
+        top: 772px;
+        width: auto;
+        padding: 14px 28px;
+        border: 2px solid var(--gold);
+        border-radius: 999px;
+        color: var(--gold);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+      }
+      #title {
+        top: 850px;
+        font-size: 124px;
+      }
+      #location {
+        top: 1130px;
+        font-size: 38px;
+        color: var(--muted);
+      }
+
+      /* Scene 2: price + stats */
+      #price-label {
+        top: 320px;
+      }
+      #rm {
+        top: 392px;
+        font-size: 56px;
+        color: var(--gold);
+      }
+      #price {
+        top: 450px;
+        font-size: 176px;
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      #stats {
+        top: 720px;
+        display: grid;
+        grid-template-columns: 315px 315px;
+        gap: 30px;
+      }
+      .stat {
+        height: 210px;
+        padding: 26px 28px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+      }
+      .stat svg {
+        width: 52px;
+        height: 52px;
+        stroke: var(--gold);
+        fill: none;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .stat .num {
+        margin-top: 14px;
+        font-family: var(--font-display);
+        font-size: 60px;
+        line-height: 1;
+      }
+      .stat .lbl {
+        margin-top: 10px;
+        font-size: 28px;
+        color: var(--muted);
+      }
+
+      /* Scene 3: highlights */
+      #hl-label {
+        top: 320px;
+      }
+      #hl-title {
+        top: 380px;
+        font-size: 116px;
+      }
+      #hl-list {
+        top: 590px;
+      }
+      .hl {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        height: 136px;
+        border-bottom: 1px solid var(--line);
+        font-size: 42px;
+      }
+      .hl svg {
+        flex: none;
+        width: 58px;
+        height: 58px;
+      }
+      .hl circle {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 2.5;
+      }
+      .hl path {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 3.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+      }
+
+      /* Scene 4: call to action */
+      #cta-label {
+        top: 320px;
+      }
+      #cta-title {
+        top: 384px;
+        font-size: 128px;
+      }
+      #rule {
+        top: 680px;
+        width: 220px;
+        height: 3px;
+        background: var(--gold);
+        transform-origin: left center;
+      }
+      #button {
+        top: 750px;
+        height: 132px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 0 30px;
+        background: var(--gold);
+        border-radius: 999px;
+        color: var(--ground);
+      }
+      #button svg {
+        width: 50px;
+        height: 50px;
+        fill: none;
+        stroke: var(--ground);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #button .btn-text {
+        font-size: 35px;
+        font-weight: 700;
+      }
+      #brand {
+        top: 960px;
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+      }
+      #brand-sub {
+        top: 1022px;
+        font-size: 30px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Background, the whole film -->
+      <div id="bg" class="clip" data-start="0" data-duration="15" data-track-index="0" data-layout-allow-overflow>
+        <svg id="ring" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="49" fill="none" stroke="#d2ac63" stroke-opacity="0.18" stroke-width="0.15" stroke-dasharray="0.6 1.2" />
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#d2ac63" stroke-opacity="0.1" stroke-width="0.1" />
+        </svg>
+        <svg id="ring-2" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="49" fill="none" stroke="#d2ac63" stroke-opacity="0.14" stroke-width="0.2" />
+        </svg>
+      </div>
+
+      <!-- Scene 1: the hook (already on screen at frame 0) -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="3.6" data-track-index="1">
+        <div class="inner" id="s1-inner">
+          <div class="abs eyebrow" id="s1-brand" style="top: 300px">SKR Properties</div>
+          <svg class="abs" id="house" viewBox="0 0 700 380">
+            <!-- lights in the windows -->
+            <g fill="#d2ac63" class="lights">
+              <rect x="85" y="215" width="80" height="55" />
+              <rect x="255" y="215" width="60" height="55" />
+              <rect x="345" y="215" width="60" height="55" />
+              <rect x="495" y="215" width="80" height="55" />
+            </g>
+            <g class="draw-ink" stroke="#f6f1e7">
+              <path class="draw static" pathLength="1" d="M0 360 L700 360" />
+              <path class="draw" pathLength="1" d="M60 185 L60 360 M600 185 L600 360" />
+              <path class="draw" pathLength="1" d="M330 120 L330 360" />
+              <path class="draw" pathLength="1" d="M85 215 h80 v55 h-80 Z M125 215 v55" />
+              <path class="draw" pathLength="1" d="M255 215 h60 v55 h-60 Z M285 215 v55" />
+              <path class="draw" pathLength="1" d="M345 215 h60 v55 h-60 Z M375 215 v55" />
+              <path class="draw" pathLength="1" d="M495 215 h80 v55 h-80 Z M535 215 v55" />
+            </g>
+            <g class="draw-gold" stroke="#d2ac63">
+              <path class="draw static" pathLength="1" d="M30 188 L190 68 L470 68 L630 188" />
+              <path class="draw" pathLength="1" d="M190 360 v-88 h48 v88" />
+              <path class="draw" pathLength="1" d="M422 360 v-88 h48 v88" />
+              <path class="draw" pathLength="1" d="M655 360 L655 300 M655 300 m-38 -42 a38 38 0 1 0 76 0 a38 38 0 1 0 -76 0" />
+            </g>
+          </svg>
+          <div class="abs" id="pill">NEW LISTING</div>
+          <h1 class="abs display" id="title">Corner<br />Semi-D</h1>
+          <div class="abs" id="location">Taman Contoh, Selangor</div>
+        </div>
+      </div>
+
+      <!-- Scene 2: price and key numbers -->
+      <div id="s2" class="scene clip" data-start="3.6" data-duration="4" data-track-index="1">
+        <div class="inner" id="s2-inner">
+          <div class="abs eyebrow" id="price-label">Asking price</div>
+          <div class="abs display" id="rm">RM</div>
+          <div class="abs display" id="price" data-value="850000">850,000</div>
+          <div class="abs" id="stats">
+            <div class="stat" id="stat-bed">
+              <svg viewBox="0 0 48 48"><path d="M4 36V12M4 28h40v8M44 28v-6a6 6 0 0 0-6-6H22v12M10 22a4 4 0 1 0 8 0a4 4 0 1 0-8 0" /></svg>
+              <div class="num">4</div>
+              <div class="lbl">Bedrooms</div>
+            </div>
+            <div class="stat" id="stat-bath">
+              <svg viewBox="0 0 48 48"><path d="M4 24h40v4a10 10 0 0 1-10 10H14A10 10 0 0 1 4 28zM10 24V10a4 4 0 0 1 8 0M14 38l-2 5M34 38l2 5" /></svg>
+              <div class="num">3</div>
+              <div class="lbl">Bathrooms</div>
+            </div>
+            <div class="stat" id="stat-size">
+              <svg viewBox="0 0 48 48"><path d="M6 6h36v36H6zM14 34l20-20M14 34v-8M14 34h8M34 14v8M34 14h-8" /></svg>
+              <div class="num">2,400</div>
+              <div class="lbl">sq ft built-up</div>
+            </div>
+            <div class="stat" id="stat-tenure">
+              <svg viewBox="0 0 48 48"><path d="M10 4h20l8 8v32H10zM30 4v8h8M17 22h14M17 30h14M17 38h8" /></svg>
+              <div class="num">Freehold</div>
+              <div class="lbl">Tenure</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 3: highlights -->
+      <div id="s3" class="scene clip" data-start="7.6" data-duration="4" data-track-index="1">
+        <div class="inner" id="s3-inner">
+          <div class="abs eyebrow" id="hl-label">Why you'll love it</div>
+          <h2 class="abs display" id="hl-title">Highlights</h2>
+          <div class="abs" id="hl-list">
+            <div class="hl" id="hl-1"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="27" /><path pathLength="1" d="M18 30l7 7 15-16" /></svg><span>Corner lot, extra land</span></div>
+            <div class="hl" id="hl-2"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="27" /><path pathLength="1" d="M18 30l7 7 15-16" /></svg><span>Fully renovated kitchen</span></div>
+            <div class="hl" id="hl-3"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="27" /><path pathLength="1" d="M18 30l7 7 15-16" /></svg><span>Gated &amp; guarded</span></div>
+            <div class="hl" id="hl-4"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="27" /><path pathLength="1" d="M18 30l7 7 15-16" /></svg><span>5 min to schools</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 4: call to action (holds to the end) -->
+      <div id="s4" class="scene clip" data-start="11.6" data-duration="3.4" data-track-index="1">
+        <div class="inner" id="s4-inner">
+          <div class="abs eyebrow" id="cta-label">Interested?</div>
+          <h2 class="abs display" id="cta-title"><span class="word">Book</span> <span class="word">your</span><br /><span class="word">viewing</span></h2>
+          <div class="abs" id="rule"></div>
+          <div class="abs" id="button">
+            <svg viewBox="0 0 48 48"><path d="M8 40l3-9A17 17 0 1 1 17 37zM18 17c0 7 6 13 13 13l3-3-4-3-2 2c-3-1-5-3-6-6l2-2-3-4z" /></svg>
+            <span class="btn-text" id="phone">WhatsApp +60 1X-XXX XXXX</span>
+          </div>
+          <div class="abs" id="brand">SKR PROPERTIES</div>
+          <div class="abs" id="brand-sub">Message us to arrange a visit</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Background: a slow orbit of the rings across the whole film
+      tl.fromTo("#ring", { rotation: 0 }, { rotation: 24, duration: 15, ease: "none" }, 0);
+      tl.fromTo("#ring-2", { rotation: 0 }, { rotation: -16, duration: 15, ease: "none" }, 0);
+
+      // Scene 1: title and pill are already on screen at 0 s; the house draws itself
+      tl.fromTo("#house .draw-ink .draw:not(.static)", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", stagger: 0.06 }, 0);
+      tl.fromTo("#house .draw-gold .draw:not(.static)", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut", stagger: 0.1 }, 0.35);
+      tl.fromTo("#house .lights rect", { opacity: 0 }, { opacity: 0.4, duration: 0.25, ease: "power2.out", stagger: 0.08 }, 1.5);
+      tl.to("#s1-inner", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 3.38);
+
+      // Scene 2: price counts up, then the four numbers land
+      tl.fromTo("#price-label", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.6);
+      tl.fromTo(["#rm", "#price"], { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 3.62);
+      const priceEl = document.getElementById("price");
+      const priceTarget = Number(priceEl.dataset.value);
+      const counter = { v: 0 };
+      tl.fromTo(
+        counter,
+        { v: 0 },
+        {
+          v: priceTarget,
+          duration: 1.1,
+          ease: "expo.out",
+          onUpdate: () => {
+            priceEl.textContent = (Math.round(counter.v / 1000) * 1000).toLocaleString("en-US");
+          },
+        },
+        3.62
+      );
+      tl.fromTo(".stat", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.08 }, 4.45);
+      // Whip up into scene 3
+      tl.to("#s2-inner", { y: -160, opacity: 0, filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 7.36);
+
+      // Scene 3: arrives from below at the same speed, then the highlights tick in
+      tl.fromTo("#s3-inner", { y: 160, filter: "blur(12px)" }, { y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 7.6);
+      tl.fromTo(".hl", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out", stagger: 0.32 }, 8.0);
+      tl.fromTo(".hl path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", stagger: 0.32 }, 8.1);
+      tl.to("#s3-inner", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 11.38);
+
+      // Scene 4: call to action, word by word, then the button; holds over 2 s
+      tl.fromTo("#cta-label", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 11.6);
+      tl.fromTo("#cta-title .word", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.07 }, 11.65);
+      tl.fromTo("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 11.95);
+      tl.fromTo("#button", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 12.15);
+      tl.fromTo(["#brand", "#brand-sub"], { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", stagger: 0.12 }, 12.5);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
